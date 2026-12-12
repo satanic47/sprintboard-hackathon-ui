@@ -34,7 +34,7 @@ Open `index.html` directly in any browser, or serve locally:
 npx serve .
 ```
 
-## Run Automated Tests
+## Run Automated Tests 
 
 ```bash
 node --test test/logic.test.mjs
