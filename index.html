@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SprintBoard — Hackathon Submission &amp; UI/UX Readiness</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="topbar" role="banner">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">SB</span>
+        <div>
+          <span class="brand-name">SprintBoard</span>
+          <span class="brand-tag">Hackathon Readiness</span>
+        </div>
+      </div>
+
+      <nav class="nav" aria-label="Primary navigation">
+        <button type="button" class="nav-btn is-active" data-screen="overview" aria-current="page">
+          1. Overview
+        </button>
+        <button type="button" class="nav-btn" data-screen="submit">
+          2. Submit Project
+        </button>
+        <button type="button" class="nav-btn" data-screen="audit">
+          3. UI/UX Audit
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="container main-content">
+    <!-- SCREEN 1: OVERVIEW -->
+    <section id="screen-overview" class="screen is-active" aria-labelledby="overview-title">
+      <div class="page-header">
+        <div>
+          <p class="eyebrow">Screen 1 of 3 · 5-Second Hierarchy</p>
+          <h1 id="overview-title" class="page-title">Track your hackathon submissions</h1>
+          <p class="page-subtitle">
+            See active deadlines, spot missing deliverables, and jump straight into your next submission.
+          </p>
+        </div>
+        <div class="header-actions">
+          <button type="button" id="btn-new-submission" class="btn btn-primary">
+            Start New Submission
+          </button>
+        </div>
+      </div>
+
+      <!-- Summary KPIs -->
+      <div class="kpi-grid" role="region" aria-label="Submission summary">
+        <article class="card kpi-card">
+          <span class="kpi-label">Active Hackathons</span>
+          <strong id="kpi-total" class="kpi-value">3</strong>
+          <span class="kpi-note">Tracked in this workspace</span>
+        </article>
+        <article class="card kpi-card">
+          <span class="kpi-label">Ready to Submit</span>
+          <strong id="kpi-ready" class="kpi-value">1</strong>
+          <span class="kpi-note">Passed pre-flight checks</span>
+        </article>
+        <article class="card kpi-card">
+          <span class="kpi-label">Needs Attention</span>
+          <strong id="kpi-attention" class="kpi-value">2</strong>
+          <span class="kpi-note">Missing repo or demo link</span>
+        </article>
+      </div>
+
+      <!-- Filter & State Controls -->
+      <div class="card toolbar">
+        <div class="toolbar-group">
+          <label for="search-input" class="field-label">Search hackathons</label>
+          <input
+            id="search-input"
+            type="search"
+            class="input"
+            placeholder="Filter by title or stack (e.g., Fabric, React)"
+          />
+        </div>
+
+        <div class="toolbar-group">
+          <label for="status-filter" class="field-label">Status</label>
+          <select id="status-filter" class="input">
+            <option value="all">All statuses</option>
+            <option value="ready">Ready to submit</option>
+            <option value="draft">Draft</option>
+            <option value="needs-fix">Needs attention</option>
+          </select>
+        </div>
+
+        <div class="toolbar-actions" aria-label="Demo state controls">
+          <button type="button" id="btn-toggle-empty" class="btn btn-secondary">
+            Preview Empty State
+          </button>
+          <button type="button" id="btn-toggle-error" class="btn btn-secondary">
+            Simulate Sync Error
+          </button>
+        </div>
+      </div>
+
+      <!-- Actionable Error State Banner -->
+      <div id="overview-error" class="state-box state-error" role="alert" hidden>
+        <div class="state-content">
+          <h2 class="state-title">Could not sync hackathon deadlines</h2>
+          <p class="state-body">
+            The remote schedule check timed out. Your local drafts are safe — retry the sync or keep editing offline.
+          </p>
+        </div>
+        <button type="button" id="btn-retry-sync" class="btn btn-danger-outline">
+          Retry Sync
+        </button>
+      </div>
+
+      <!-- Actionable Empty State -->
+      <div id="overview-empty" class="card state-box state-empty" hidden>
+        <div class="state-content">
+          <h2 id="empty-title" class="state-title">No hackathons match this view</h2>
+          <p id="empty-body" class="state-body">
+            Start a new submission to track your GitHub repo, demo URL, and UI/UX checklist in one place.
+          </p>
+        </div>
+        <div class="state-actions">
+          <button type="button" id="btn-empty-cta" class="btn btn-primary">
+            Start New Submission
+          </button>
+          <button type="button" id="btn-reset-demo" class="btn btn-secondary">
+            Restore Sample Data
+          </button>
+        </div>
+      </div>
+
+      <!-- Hackathon Cards List -->
+      <div id="hackathon-list" class="project-list" role="list"></div>
+    </section>
+
+    <!-- SCREEN 2: SUBMIT PROJECT -->
+    <section id="screen-submit" class="screen" aria-labelledby="submit-title" hidden>
+      <div class="page-header">
+        <div>
+          <p class="eyebrow">Screen 2 of 3 · Clear Copy &amp; Error Recovery</p>
+          <h1 id="submit-title" class="page-title">Prepare your project submission</h1>
+          <p class="page-subtitle">
+            Every field explains what is needed and how to fix mistakes before judges open your repository.
+          </p>
+        </div>
+      </div>
+
+      <div id="submit-success" class="state-box state-success" role="status" hidden>
+        <div class="state-content">
+          <h2 class="state-title">Project validated and added to Overview</h2>
+          <p class="state-body">
+            Your repository, demo link, and UI/UX summary passed all pre-flight checks.
+          </p>
+        </div>
+        <button type="button" id="btn-go-overview" class="btn btn-secondary">
+          View in Overview
+        </button>
+      </div>
+
+      <form id="submission-form" class="card form-card" novalidate>
+        <div class="form-grid">
+          <div class="field">
+            <label for="proj-title" class="field-label">
+              Project title <span class="required-mark" aria-hidden="true">*</span>
+            </label>
+            <input
+              id="proj-title"
+              name="title"
+              type="text"
+              class="input"
+              placeholder="e.g., Campus Transit Accessibility Map"
+              aria-describedby="proj-title-help proj-title-error"
+            />
+            <p id="proj-title-help" class="field-help">
+              Use 4 to 60 characters that describe what your app does.
+            </p>
+            <p id="proj-title-error" class="field-error" role="alert" hidden></p>
+          </div>
+
+          <div class="field">
+            <label for="proj-event" class="field-label">
+              Hackathon or skill name <span class="required-mark" aria-hidden="true">*</span>
+            </label>
+            <input
+              id="proj-event"
+              name="event"
+              type="text"
+              class="input"
+              placeholder="e.g., HackIndia UI/UX Skill"
+              aria-describedby="proj-event-help proj-event-error"
+            />
+            <p id="proj-event-help" class="field-help">
+              Include the event or track name so deadlines stay organized.
+            </p>
+            <p id="proj-event-error" class="field-error" role="alert" hidden></p>
+          </div>
+
+          <div class="field">
+            <label for="proj-repo" class="field-label">
+              Public GitHub repository URL <span class="required-mark" aria-hidden="true">*</span>
+            </label>
+            <input
+              id="proj-repo"
+              name="repoUrl"
+              type="url"
+              class="input"
+              placeholder="https://github.com/satanic47/sprintboard-hackathon-ui"
+              aria-describedby="proj-repo-help proj-repo-error"
+            />
+            <p id="proj-repo-help" class="field-help">
+              Must start with https://github.com/username/repo and be set to Public.
+            </p>
+            <p id="proj-repo-error" class="field-error" role="alert" hidden></p>
+          </div>
+
+          <div class="field">
+            <label for="proj-demo" class="field-label">
+              Live demo or video URL
+            </label>
+            <input
+              id="proj-demo"
+              name="demoUrl"
+              type="url"
+              class="input"
+              placeholder="https://satanic47.github.io/sprintboard-hackathon-ui"
+              aria-describedby="proj-demo-help proj-demo-error"
+            />
+            <p id="proj-demo-help" class="field-help">
+              Optional for drafts, recommended before final judging. Must start with https://.
+            </p>
+            <p id="proj-demo-error" class="field-error" role="alert" hidden></p>
+          </div>
+
+          <div class="field field-full">
+            <label for="proj-summary" class="field-label">
+              What problem does it solve? <span class="required-mark" aria-hidden="true">*</span>
+            </label>
+            <textarea
+              id="proj-summary"
+              name="summary"
+              rows="3"
+              class="input"
+              placeholder="Explain who uses your app and the main task it makes faster or clearer."
+              aria-describedby="proj-summary-help proj-summary-error"
+            ></textarea>
+            <p id="proj-summary-help" class="field-help">
+              Write at least 20 characters in plain English — avoid buzzwords.
+            </p>
+            <p id="proj-summary-error" class="field-error" role="alert" hidden></p>
+          </div>
+        </div>
+
+        <div class="form-footer">
+          <button type="button" id="btn-fill-sample" class="btn btn-secondary">
+            Fill Valid Example
+          </button>
+          <div class="form-footer-right">
+            <button type="button" id="btn-save-draft" class="btn btn-secondary">
+              Save as Draft
+            </button>
+            <button type="submit" class="btn btn-primary">
+              Validate &amp; Save Submission
+            </button>
+          </div>
+        </div>
+      </form>
+    </section>
+
+    <!-- SCREEN 3: UI/UX & CONTRAST AUDIT -->
+    <section id="screen-audit" class="screen" aria-labelledby="audit-title" hidden>
+      <div class="page-header">
+        <div>
+          <p class="eyebrow">Screen 3 of 3 · Colour Contrast &amp; Usability Check</p>
+          <h1 id="audit-title" class="page-title">Verify contrast and UI readiness</h1>
+          <p class="page-subtitle">
+            Test any foreground and background hex pair against WCAG 2.1 AA (4.5:1) before shipping.
+          </p>
+        </div>
+      </div>
+
+      <div class="audit-grid">
+        <!-- Contrast Checker Tool -->
+        <article class="card">
+          <h2 class="section-title">Live WCAG Contrast Checker</h2>
+          <p class="section-subtitle">
+            Ensure body text meets at least 4.5:1 contrast so screens stay readable on mobile and projector lighting.
+          </p>
+
+          <div class="contrast-inputs">
+            <div class="field">
+              <label for="fg-hex" class="field-label">Text color (hex)</label>
+              <div class="color-row">
+                <input id="fg-picker" type="color" value="#0F172A" aria-label="Pick text color" />
+                <input id="fg-hex" type="text" class="input" value="#0F172A" maxlength="7" />
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="bg-hex" class="field-label">Background color (hex)</label>
+              <div class="color-row">
+                <input id="bg-picker" type="color" value="#FFFFFF" aria-label="Pick background color" />
+                <input id="bg-hex" type="text" class="input" value="#FFFFFF" maxlength="7" />
+              </div>
+            </div>
+          </div>
+
+          <div id="contrast-preview" class="contrast-preview">
+            <p class="preview-heading">Readable Heading (20px Bold)</p>
+            <p class="preview-body">
+              Clear body copy at 16px helps judges understand your app in under 5 seconds.
+            </p>
+          </div>
+
+          <div class="contrast-result">
+            <div>
+              <span class="kpi-label">Contrast Ratio</span>
+              <strong id="contrast-ratio" class="ratio-value">17.85 : 1</strong>
+            </div>
+            <div class="badge-group">
+              <span id="badge-aa" class="badge badge-pass">WCAG AA Pass (4.5:1)</span>
+              <span id="badge-aaa" class="badge badge-pass">WCAG AAA Pass (7.0:1)</span>
+            </div>
+          </div>
+          <p id="contrast-error" class="field-error" role="alert" hidden></p>
+        </article>
+
+        <!-- Readiness Checklist -->
+        <article class="card">
+          <h2 class="section-title">7-Point Hackathon UI Checklist</h2>
+          <p class="section-subtitle">
+            Aligned with the 7 core usability principles for hackathon apps.
+          </p>
+
+          <ul id="checklist-items" class="checklist"></ul>
+          <p id="checklist-progress" class="checklist-summary" role="status"></p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

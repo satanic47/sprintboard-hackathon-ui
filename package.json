@@ -1,0 +1,10 @@
+{
+  "name": "sprintboard-hackathon-ui",
+  "version": "1.0.0",
+  "description": "3-screen hackathon submission tracker and WCAG UI/UX readiness app",
+  "type": "module",
+  "scripts": {
+    "test": "node --test test/logic.test.mjs"
+  },
+  "license": "MIT"
+}
